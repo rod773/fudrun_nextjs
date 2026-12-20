@@ -144,10 +144,9 @@ function syncLang(){
  label($('help'),tr(...T.help));$('record').textContent=units(best)
  for(let el of document.querySelectorAll('[data-t]'))el.textContent=tr(...T[el.dataset.t]).replace('UNIT',Art.unit().toLowerCase())
  for(let tag of ['btc','eth'])$(tag).setAttribute('aria-pressed',String(tag.toUpperCase()===Art.ticker()))
- document.body.dataset.asset=Art.ticker()
- $('unit').textContent=Art.unit()
-  $('creator').setAttribute('aria-label',tr('Ouvrir le profil sur X','Open on X'))
- $('closeGas').setAttribute('aria-label',tr('Fermer','Close'))
+  document.body.dataset.asset=Art.ticker()
+  $('unit').textContent=Art.unit()
+  $('closeGas').setAttribute('aria-label',tr('Fermer','Close'))
  $('hud').querySelector('.stash use').setAttribute('href',Art.ticker()==='ETH'?'#ethicon':'#coinicon')
  syncMode();setAudio()
 }
