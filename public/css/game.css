@@ -241,10 +241,16 @@ body[data-scene=over] #card{animation:enterCard .26s ease-out both}
  body[data-scene=over] #veil{padding:12px}
  body[data-scene=over] #card{width:100%;padding:17px 12px}
  body[data-scene=over] #scoreImage{border-radius:8px}
- body[data-scene=over] .options{gap:11px 6px}
+ body[data-scene=over] #result{display:flex;flex-direction:column;align-items:center;gap:14px}
+ body[data-scene=over] .options{grid-template-columns:1fr;gap:10px}
  body[data-scene=over] #mainAction,body[data-scene=over] #twitter{grid-column:1/-1;min-height:46px;height:46px}
+ body[data-scene=over] #home,body[data-scene=over] #saveCard{grid-column:1/-1;width:100%}
  body[data-scene=over] #saveCard{font-size:14px}
  body[data-scene=over] #shareTip{margin:0}
+}
+@media(max-width:480px){
+ #result .stats{grid-template-columns:1fr;gap:12px}
+ #result .stats>div+div{border-left:none;border-top:1px solid #ffffff38;padding-top:10px;margin-top:10px}
 }
 @media(max-height:560px) and (min-aspect-ratio:13/10){
  body[data-scene=over] #card{width:min(97vw,980px);display:grid;grid-template-columns:54% 46%;align-items:center;padding:13px;column-gap:0}
