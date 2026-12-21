@@ -593,10 +593,11 @@ if(!document.fullscreenEnabled)$('full').hidden=true
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('full').hidden=true}$('full').blur()}
 document.addEventListener('fullscreenchange',()=>{$('full').querySelector('use').setAttribute('href',document.fullscreenElement?'#compress':'#expand')})
 const gas=$('gasDialog')
-$('openGas').onclick=()=>{
- if(mode!=='menu'||gas.open)return
+const openGas=()=>{
+ if(gas.open||mode==='play')return
  $('gasStatus').textContent='';gas.showModal()
 }
+for(const b of document.querySelectorAll('.gasBtn'))b.onclick=openGas
 $('closeGas').onclick=()=>gas.close()
 gas.addEventListener('click',e=>{
  if(e.target!==gas)return

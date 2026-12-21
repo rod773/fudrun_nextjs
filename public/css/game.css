@@ -13,7 +13,7 @@ svg.defs{position:absolute;width:0;height:0}
 #game,canvas,#intro,#glow,#veil,#hud{position:absolute;inset:0;width:100%;height:100%;touch-action:none;overflow:hidden}
 #game{background:linear-gradient(#0e0c32,#412277 40%,#fc7557 60%,#120e34 80%);isolation:isolate}
 #glow,#intro,#hud,#bar,.credit{pointer-events:none}
-#intro button,#bar button{pointer-events:auto}
+#intro button,#bar button,.credit button{pointer-events:auto}
 #glow{background:linear-gradient(180deg,rgba(5,3,25,.4),transparent 22%,transparent 79%,rgba(7,3,24,.45)),radial-gradient(ellipse at 65% 49%,transparent 40%,rgba(6,3,30,.33) 100%)}
 body:is([data-scene=menu],[data-launch]) #glow{background:linear-gradient(90deg,#090624c7 0%,#0d082962 31%,transparent 58%),linear-gradient(0deg,#07051ccb 0%,transparent 19%,transparent 84%,#08051f71)}
 #bar{position:absolute;top:var(--t);left:var(--gut);right:var(--gut);display:flex;justify-content:space-between;align-items:center;z-index:4}
@@ -221,6 +221,7 @@ body[data-auto=return] #power{background:#122034f5;color:#79ffdc;font-size:clamp
 @media(prefers-reduced-motion:reduce){#game #banner.pop,#game #banner.statement{animation:none}}
 
 #twitter,#saveCard,#shareTip{display:none}
+body[data-scene=over] #shareTip:empty{display:none}
 body[data-scene=over] #card{width:min(735px,91vh,97vw);padding:clamp(17px,3.1vh,32px);border-radius:23px}
 body[data-scene=over] #heading{font-size:clamp(38px,6.6vh,74px);margin-bottom:.7vh}
 body[data-scene=over] #verdict{margin:.4vh auto 2vh;line-height:1.26;font-size:clamp(16px,1.95vh,20px)}
@@ -242,11 +243,11 @@ body[data-scene=over] #card{animation:enterCard .26s ease-out both}
  body[data-scene=over] #card{width:100%;padding:17px 12px;display:flex;flex-direction:column;gap:12px}
  body[data-scene=over] #scoreImage{border-radius:8px;max-height:45vh;width:100%;height:auto}
  body[data-scene=over] #result{display:flex;flex-direction:column;align-items:center;gap:10px}
- body[data-scene=over] .options{display:grid;grid-template-columns:1fr;gap:8px;width:100%}
+ body[data-scene=over] .options{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
  body[data-scene=over] .options > *{width:100%}
+ body[data-scene=over] #mainAction,body[data-scene=over] #twitter,body[data-scene=over] #shareTip{grid-column:1/-1}
  body[data-scene=over] #mainAction,body[data-scene=over] #twitter{min-height:46px;height:46px}
  body[data-scene=over] #home,body[data-scene=over] #saveCard{font-size:14px}
- body[data-scene=over] #saveCard{font-size:14px}
  body[data-scene=over] #shareTip{margin:0}
 }
 @media(max-width:480px){
@@ -418,14 +419,16 @@ body[data-scene=daily] .options{margin-top:2.4vh}
 
 /* Keep the two creator actions together, within reach below the phone toolbar. */
 .credit{display:flex;gap:15px;z-index:3;white-space:nowrap;bottom:max(calc(var(--b) - 5px),env(safe-area-inset-bottom))}
+/* Inside the overlay card the tip button flows with the content instead of floating. */
+#card .credit{position:static;justify-content:center;margin-top:12px}
 #creator{display:inline-flex;gap:5px;min-height:42px;align-items:center;color:#b9add2;text-decoration:none;pointer-events:auto}
 #creator strong{color:#fff}
 #creator svg{width:15px;height:15px;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:#e6dcff}
 #creator:hover strong,#creator:hover svg{color:var(--gold)}
 #creator:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:7px}
-#openGas{min-height:39px;gap:5px;padding:6px 14px 6px 9px;border-radius:30px;border:1px solid #c8b0fc76;background:#17102cce;color:#efe8ff;font-size:14px;line-height:1.2}
-#openGas svg{width:21px;height:21px;color:#c2b1ff}
-#openGas:hover{background:#3d275f;border-color:#d2bfff}
+.gasBtn{min-height:39px;gap:5px;padding:6px 14px 6px 9px;border-radius:30px;border:1px solid #c8b0fc76;background:#17102cce;color:#efe8ff;font-size:14px;line-height:1.2}
+.gasBtn svg{width:21px;height:21px;color:#c2b1ff}
+.gasBtn:hover{background:#3d275f;border-color:#d2bfff}
 #gasDialog{margin:auto;width:min(414px,93vw);max-width:none;max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;border-radius:22px;border:1px solid #b2a7ff6b;color:#fff;background:radial-gradient(ellipse at 17% -15%,#512c79,#181432 52%,#090821);box-shadow:0 26px 120px #030112cd;padding:0;text-align:center;touch-action:pan-y}
 #gasDialog::backdrop{background:#08051bd9;backdrop-filter:blur(8px)}
 .gasBody{display:flex;align-items:center;flex-direction:column;padding:28px 22px 13px}
@@ -444,14 +447,14 @@ body[data-scene=daily] .options{margin-top:2.4vh}
 #gasStatus{min-height:22px;margin-top:12px;color:var(--mint);font-size:14px}
 @media(max-aspect-ratio:9/10){
  .credit{bottom:auto;right:var(--gut);top:calc(var(--t) + 45px);gap:10px;font-size:14px}
- #openGas{min-height:37px;padding:5px 10px 5px 6px}
+ .gasBtn{min-height:37px;padding:5px 10px 5px 6px}
  #creator{min-height:39px}
  .best{top:calc(100% + 14px)}
 }
 @media(max-width:390px){
  .credit{gap:7px;font-size:13px}
- #openGas{font-size:13px;gap:2px;padding-right:9px}
- #openGas svg{width:17px}
+ .gasBtn{font-size:13px;gap:2px;padding-right:9px}
+ .gasBtn svg{width:17px}
  #creator svg{display:none}
  .best{gap:3px}
  .best strong{font-size:16px}
@@ -462,7 +465,7 @@ body[data-scene=daily] .options{margin-top:2.4vh}
 }
 @media(max-height:560px) and (min-aspect-ratio:9/10){
  .credit{gap:10px}
- #openGas{min-height:32px;padding:3px 9px 3px 5px;font-size:13px}
+ .gasBtn{min-height:32px;padding:3px 9px 3px 5px;font-size:13px}
  #creator{min-height:35px}
 }
 @media(max-height:520px) and (min-aspect-ratio:13/10) and (min-width:560px){

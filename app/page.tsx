@@ -220,7 +220,7 @@ export default function GamePage() {
               id="openGas"
               aria-haspopup="dialog"
               aria-controls="gasDialog"
-              className="w-auto"
+              className="gasBtn w-auto"
             >
               <svg aria-hidden="true">
                 <use href="#ethicon" />
@@ -458,6 +458,94 @@ export default function GamePage() {
               </div>
               <p id="standings" role="status" />
             </div>
+            <div id="decision" hidden>
+              <div className="banked flex items-baseline gap-4 justify-center">
+                <div id="bankSum" />
+                <span id="bankUnit" />
+              </div>
+              <div id="bossRecap" />
+              <div className="riskRoute grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <Button id="secure" className="w-full flex-col">
+                  <strong>TAKE PROFITS</strong>
+                  <span id="secureInfo" />
+                </Button>
+                <Button id="hold" className="w-full flex-col">
+                  <strong>HODL <em id="nextMult" /></strong>
+                  <span id="riskInfo" />
+                </Button>
+              </div>
+              <div id="holdHelp" />
+            </div>
+            <div id="result">
+              <p id="verdict" />
+              <canvas width={1440} height={810} role="img" id="scoreImage" />
+              <Button id="ranking" className="link hidden" />
+              <div id="recap" />
+              <div className="stats grid grid-cols-3 gap-4 sm:gap-6 text-center">
+                <div>
+                  <small data-t="distance">Distance</small>
+                  <b id="lastRun" />
+                </div>
+                <div>
+                  <small>Sats</small>
+                  <b id="lastSats" />
+                </div>
+                <div>
+                  <small data-t="best">Best</small>
+                  <b id="lastBest" />
+                </div>
+              </div>
+            </div>
+            <div className="options flex flex-wrap justify-center gap-4 sm:gap-6 mt-6">
+              <Button id="mainAction" className="primary w-full sm:w-auto">
+                <span>
+                  <svg>
+                    <use href="#play" />
+                  </svg>
+                  <b />
+                </span>
+              </Button>
+              <Button id="again" className="link" data-t="again">
+                Restart
+              </Button>
+              <Button id="home" className="link" data-t="menu">
+                Menu
+              </Button>
+              <a
+                id="twitter"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-disabled="true"
+                className="hidden sm:flex items-center justify-center gap-2 min-h-[38px] border rounded-lg bg-[#090917] px-4 text-white font-[700] text-sm no-underline"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    stroke="none"
+                    d="M2 2h6.1l5.1 6.8L19.3 2h2.1l-7.2 8 8 12h-6l-5.7-7.9L3.4 22H1.3l8.2-9.2zm3 1.5L17 20.4h2L7.3 3.5z"
+                  />
+                </svg>
+                Post on Twitter
+              </a>
+              <Button id="saveCard" className="link" data-t="saveCard">
+                Save card
+              </Button>
+              <p id="shareTip" aria-live="polite" />
+            </div>
+            <div className="credit cardCredit">
+              <Button
+                type="button"
+                id="openGasCard"
+                aria-haspopup="dialog"
+                aria-controls="gasDialog"
+                className="gasBtn w-auto"
+              >
+                <svg aria-hidden="true">
+                  <use href="#ethicon" />
+                </svg>
+                <span data-t="tipGas">Tip ETH</span>
+              </Button>
+            </div>
             <div className="details">
               <Label htmlFor="handle" data-t="name" />
               <Input
@@ -474,80 +562,6 @@ export default function GamePage() {
             <div id="badName" role="alert" hidden></div>
             <p className="raceInfo" data-t="optin" />
           </section>
-          <div id="decision" hidden>
-            <div className="banked flex items-baseline gap-4 justify-center">
-              <div id="bankSum" />
-              <span id="bankUnit" />
-            </div>
-            <div id="bossRecap" />
-            <div className="riskRoute grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <Button id="secure" className="w-full flex-col">
-                <strong>TAKE PROFITS</strong>
-                <span id="secureInfo" />
-              </Button>
-              <Button id="hold" className="w-full flex-col">
-                <strong>HODL <em id="nextMult" /></strong>
-                <span id="riskInfo" />
-              </Button>
-            </div>
-            <div id="holdHelp" />
-          </div>
-          <div id="result">
-            <p id="verdict" />
-            <canvas width={1440} height={810} role="img" id="scoreImage" />
-            <Button id="ranking" className="link hidden" />
-            <div id="recap" />
-            <div className="stats grid grid-cols-3 gap-4 sm:gap-6 text-center">
-              <div>
-                <small data-t="distance">Distance</small>
-                <b id="lastRun" />
-              </div>
-              <div>
-                <small>Sats</small>
-                <b id="lastSats" />
-              </div>
-              <div>
-                <small data-t="best">Best</small>
-                <b id="lastBest" />
-              </div>
-            </div>
-          </div>
-          <div className="options flex flex-wrap justify-center gap-4 sm:gap-6 mt-6">
-            <Button id="mainAction" className="primary w-full sm:w-auto">
-              <span>
-                <svg>
-                  <use href="#play" />
-                </svg>
-                <b />
-              </span>
-            </Button>
-          </div>
-          <Button id="again" className="link" data-t="again">
-            Restart
-          </Button>
-          <Button id="home" className="link" data-t="menu">
-            Menu
-          </Button>
-          <a
-            id="twitter"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-disabled="true"
-            className="hidden sm:flex items-center justify-center gap-2 min-h-[38px] border rounded-lg bg-[#090917] px-4 text-white font-[700] text-sm no-underline"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                fill="currentColor"
-                stroke="none"
-                d="M2 2h6.1l5.1 6.8L19.3 2h2.1l-7.2 8 8 12h-6l-5.7-7.9L3.4 22H1.3l8.2-9.2zm3 1.5L17 20.4h2L7.3 3.5z"
-              />
-            </svg>
-            Post on Twitter
-          </a>
-          <Button id="saveCard" className="link" data-t="saveCard">
-            Save card
-          </Button>
-          <p id="shareTip" aria-live="polite" />
         </div>
 <dialog id="gasDialog" aria-labelledby="gasTitle" aria-describedby="gasText">
   <div className="gasBody">
