@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--ui);
+  --color-background: #0b0924;
+  --color-foreground: var(--white);
+  --color-primary: var(--gold);
+  --color-primary-foreground: #160d22;
+  --color-secondary: var(--line);
+  --color-secondary-foreground: var(--white);
+  --color-destructive: #ff4761;
+  --color-destructive-foreground: #fff;
+  --color-muted: #17122f9e;
+  --color-muted-foreground: #e1dff6;
+  --color-accent: var(--mint);
+  --color-accent-foreground: #0d1225;
+  --color-popover: #181333;
+  --color-popover-foreground: var(--white);
+  --color-card: #181333;
+  --color-card-foreground: var(--white);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--white);
+  --radius: 0.5rem;
+}
+
+body {
+  @apply bg-background text-foreground;
+}

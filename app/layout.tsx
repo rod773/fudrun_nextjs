@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import "./globals.css";
+import type { Metadata, Viewport } from "next";
 
 export const metadata: Metadata = {
   title: "FUD RUN",
@@ -24,10 +25,23 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body data-scene="menu" suppressHydrationWarning>{children}</body>
+      <body
+        data-scene="menu"
+        suppressHydrationWarning
+        className="antialiased"
+      >
+        {children}
+      </body>
     </html>
   );
 }
