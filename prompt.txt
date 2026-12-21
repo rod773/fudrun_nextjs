@@ -1,0 +1,73 @@
+# Project Creation Prompt - FUD RUN Next.js
+
+## Original Task
+
+Make all the pages and scenes responsive for mobile and desktop using shadcn/ui.
+
+## Requirements
+
+1. **Responsive Design**: All pages and scenes must work on both mobile and desktop devices.
+2. **shadcn/ui**: Use shadcn/ui component library for the UI components.
+3. **Framework**: Next.js 16.5.3 with React 19.3.1 and TypeScript.
+4. **Styling**: Tailwind CSS 4.3.3.
+
+## Project Overview
+
+FUD RUN is a crypto-themed endless runner game where players dodge FUD (Fear, Uncertainty, Doubt), stack BTC or ETH, and survive the market cycle. The game features multiple modes (Cycles, Endless, Hardcore), a daily challenge, HUD elements, and various UI overlays.
+
+## Files Modified/Created
+
+### Modified Files
+- `app/layout.tsx` - Added viewport metadata export, imported globals.css, added antialiased class
+- `app/page.tsx` - Refactored to use shadcn/ui Button component, added responsive Tailwind classes, restructured DOM for proper absolute positioning
+- `app/globals.css` - Added Tailwind v4 import and theme variables
+- `package.json` - Added shadcn/ui dependencies
+- `yarn.lock` - Updated lockfile
+
+### Created Files
+- `components.json` - shadcn/ui configuration (Nova preset, slate base color)
+- `lib/utils.ts` - `cn()` utility function (clsx + tailwind-merge)
+- `components/ui/button.tsx` - shadcn/ui Button component
+- `components/ui/dialog.tsx` - shadcn/ui Dialog component
+- `components/ui/tooltip.tsx` - shadcn/ui Tooltip component
+- `components/ui/separator.tsx` - shadcn/ui Separator component
+- `components/ui/label.tsx` - shadcn/ui Label component
+- `components/ui/input.tsx` - shadcn/ui Input component
+- `components/ui/dropdown-menu.tsx` - shadcn/ui Dropdown Menu component
+- `components/ui/sheet.tsx` - shadcn/ui Sheet component
+- `prompt.txt` - This file
+
+## Responsive Design Approach
+
+- Mobile-first with Tailwind breakpoints (`sm`, `lg`)
+- `hidden sm:flex` for desktop-only elements (keyboard controls)
+- `sm:hidden` for mobile-only elements (touch controls)
+- Responsive padding: `px-4 sm:px-6 lg:px-8`
+- Responsive gaps: `gap-2 sm:gap-4`
+- Responsive grids: `grid-cols-1 sm:grid-cols-2`
+- Full-width buttons on mobile, auto-width on desktop: `w-full sm:w-auto`
+- Viewport meta tag: `device-width`, `initial-scale=1`, `user-scalable=false`
+
+## Installation
+
+```bash
+yarn install
+```
+
+## Development
+
+```bash
+yarn dev
+```
+
+## Build
+
+```bash
+yarn build
+```
+
+## Lint
+
+```bash
+yarn lint
+```
