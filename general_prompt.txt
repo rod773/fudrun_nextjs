@@ -1,0 +1,327 @@
+# General Game Creation Prompt - Endless Runner (FUD RUN style)
+
+## Objective
+Create a complete, responsive endless runner game in the style of FUD RUN: a crypto-themed runner where the player dodges obstacles, collects assets, uses power-ups, and survives through cycles/stages. The prompt covers the full stack: web framework, game engine, sprite creation, video intro, audio, UI, and deployment.
+
+---
+
+## 1. Technical Stack
+- Framework: Next.js 16+ with App Router, React 19+, TypeScript
+- Styling: Tailwind CSS 4+
+- UI library: shadcn/ui (Nova preset, slate base, CSS variables, TypeScript, RSC enabled)
+- Icons: Lucide React
+- Package manager: Yarn or npm
+- Game engine: vanilla JavaScript modules in `public/js/` (no heavy game framework required)
+- Audio: Web Audio API (procedural synthesis, no external audio files required)
+- Sprites: WebP sprite sheets (`public/*.webp`)
+- Video: intro/outro clips in `public/film/` (MP4/WebM + poster JPG)
+- Fonts: WOFF2 in `public/fonts/`
+
+---
+
+## 2. Project Structure
+```
+my-game/
+├── app/
+│   ├── layout.tsx        # Root layout, viewport metadata, globals.css
+│   ├── page.tsx          # Main game page, all scenes (menu, play, over, help, etc.)
+│   └── globals.css       # Tailwind import + theme variables
+├── components/
+│   └── ui/               # shadcn/ui components (button, dialog, tooltip, etc.)
+├── lib/
+│   └── utils.ts          # cn() utility (clsx + tailwind-merge)
+├── public/
+│   ├── css/
+│   │   └── game.css      # Game-specific styles + media queries
+│   ├── js/               # Game engine modules
+│   │   ├── engine.js     # Core game logic (run, obstacles, physics, commands)
+│   │   ├── game.js       # Main loop, scenes, input, HUD, audio, DOM glue
+│   │   ├── art.js        # Sprite sheet & asset management
+│   │   ├── cinema.js     # Intro/outro video shots
+│   │   ├── loader.js     # Script & asset preloader
+│   │   └── ...           # additional modules (views, worlds, score, etc.)
+│   ├── film/             # Video assets (intro.mp4, intro.webm, intro.jpg)
+│   ├── fonts/            # WOFF2 font files
+│   ├── *.webp            # Sprite sheets (player, obstacles, coins, effects)
+│   ├── icon.svg          # Favicon / brand icon
+│   └── *.jpg             # Brand / poster images
+├── components.json       # shadcn/ui config
+├── next.config.ts        # Next.js config
+├── tailwind.config.ts    # Tailwind config
+├── tsconfig.json         # TypeScript config
+├── package.json          # Dependencies + scripts
+├── README.md
+└── general_prompt.txt    # This file
+```
+
+---
+
+## 3. Game Design (Generic Template)
+
+### Theme
+Replace "crypto/FUD" with your own theme (fantasy, sci-fi, cyberpunk, racing, etc.). Keep the endless runner structure:
+- Player character runs automatically on a track
+- Dodge obstacles, jump gaps, slide under beams
+- Collect collectibles (coins, gems, sats, etc.)
+- Power-ups with limited duration (invincibility, speed, auto-dodge, etc.)
+- Bosses at stage ends
+- Lives / health system (hearts)
+
+### Game Modes
+- Campaign / Cycles: finite stages with progression
+- Endless: infinite runner, score-based
+- Hardcore: single life, high difficulty
+- Daily Challenge: seeded course, leaderboard
+
+### Scenes
+| Scene | Purpose |
+|-------|---------|
+| Boot / Loader | Preload assets, show logo |
+| Menu | Mode selection, theme/asset choice, play button |
+| Play | Active gameplay with HUD |
+| Over | Game over screen, stats, retry |
+| Help | Controls and tips |
+| Decision | Mid-run choice (cash out vs continue) |
+| Daily | Daily challenge info |
+
+### HUD Elements
+- Health / lives (hearts)
+- Distance traveled (meters)
+- Current stage / zone
+- Collectibles counter
+- Power-up charge meter
+- Multiplier display
+- Boss warning bar
+- Pause / sound / language / fullscreen controls
+
+### Controls
+Desktop (keyboard):
+- Left/Right: dodge lanes
+- Space / Up: jump
+- Down: slide
+- E: activate power-up
+- P / Escape: pause
+- M: mute
+- C: toggle camera
+- F: fullscreen
+
+Mobile (touch):
+- Swipe left/right: dodge
+- Tap / swipe up: jump
+- Swipe down: slide
+- On-screen button: power-up
+
+---
+
+## 4. Core Engine Responsibilities
+
+### engine.js
+- `Run` class: game state, reset, tick, physics, commands
+- Obstacle generation via procedural motifs / patterns
+- Seeded RNG for daily challenges
+- Collision detection (lane-based + radius)
+- Jump / slide / glide physics
+- Power-up activation (slow-motion shots, auto-dodge)
+- Boss encounters and stage transitions
+- Score, streak, multiplier computation
+- Events emitted to `game.js` for audio and visuals
+
+### game.js
+- Main `requestAnimationFrame` loop
+- Scene state machine (menu, play, over, help, decision, daily)
+- DOM element references by ID (`document.getElementById`)
+- Keyboard + touch + pointer input handling
+- HUD updates (distance, score, hearts, stage, charge)
+- Banners, hints, punchlines
+- Dialogs / modals (game over, daily, gas/tip, language)
+- LocalStorage persistence (best score, settings, asset choice)
+- Web Audio API: procedural sound effects + background beat
+- Intro video shots (cinema) before gameplay starts
+- Responsive resize handling
+- Accessibility: ARIA labels, `data-scene`, `prefers-reduced-motion`
+
+### art.js
+- Sprite sheet loading (`Image` objects)
+- Asset selection (theme A / theme B)
+- Frame animation from sprite sheets
+- Fallback handling for failed loads
+
+### cinema.js
+- Intro / outro cinematic shots
+- Video element control (play, pause, load, skip)
+- Fallback to poster image if video fails
+- Timed shots synchronized with audio cues
+
+### loader.js
+- Dynamic script loading
+- Asset preload and `decode()` promises
+- Ready-state gating (game starts only when assets decoded)
+
+---
+
+## 5. Sprite Creation Guidelines
+
+### Sprite Sheets
+- Format: WebP (lossy for art, lossless/alpha for UI if needed)
+- Layout: horizontal sprite sheets, uniform frame width/height
+- Naming: `runner.webp`, `obstacles.webp`, `coins.webp`, `effects.webp`, `boss.webp`, `ui.webp`
+- Power-of-two or consistent dimensions recommended
+
+### Required Sprites (generic)
+| Sprite | Description | Frames (approx.) |
+|--------|-------------|------------------|
+| runner | Player character (idle, run, jump, slide, hurt) | 8-16 |
+| obstacles | Theme-specific hazards (posts, mines, beams, rifts, gates) | 4-12 each |
+| coins | Collectible asset (rotating / bobbing) | 4-8 |
+| effects | Particles, bursts, splashes, screen shake frames | 4-8 |
+| boss | End-of-stage boss (idle, attack, hurt, defeat) | 8-16 |
+| ui | Hearts, buttons, icons, HUD elements | varies |
+
+### Art Style
+- 2D pixel-art or vector look, consistent palette per zone/theme
+- High contrast for readability on mobile
+- Transparent backgrounds
+- Color-coded obstacles (danger = red, collectible = yellow/gold, safe = blue/green)
+
+### Tools
+- Aseprite, Photoshop, GIMP, Krita, or online sprite sheet generators
+- Export at 1x, 2x, 3x for different DPRs, or use CSS `image-rendering: pixelated` for pixel art
+
+---
+
+## 6. Video / Intro Guidelines
+
+### Intro Video
+- File: `public/film/intro.mp4` + `public/film/intro.webm` + `public/film/intro.jpg` (poster)
+- Duration: 3-5 seconds max
+- Content: logo reveal, game title, theme mood-setting
+- Play automatically (muted) on boot, skippable
+- Fallback to poster image if codec unsupported or autoplay blocked
+
+### Implementation
+- `<video>` element with `muted playsinline preload="auto"`
+- Poster attribute for instant visual
+- `canplaythrough` / `error` event handling
+- Skip button overlay
+- Fade out before gameplay begins
+
+---
+
+## 7. Responsive Design Requirements
+
+### Breakpoints
+- Base: mobile (0px)
+- `sm`: 640px (tablets / large phones)
+- `lg`: 1024px (desktops)
+
+### Layout Rules
+- Mobile-first: `px-4 sm:px-6 lg:px-8`
+- Full-width buttons on mobile (`w-full sm:w-auto`), auto-width on desktop
+- `hidden sm:flex` for desktop-only (keyboard hints)
+- `sm:hidden` for mobile-only (touch controls)
+- Grid: `grid-cols-1 sm:grid-cols-2`
+- Gaps: `gap-2 sm:gap-4 sm:gap-6`
+
+### Viewport
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+```
+
+### Media Queries (game.css)
+- `@media (max-width: 750px)` mobile adjustments
+- `@media (max-width: 980px)` tablet adjustments
+- `@media (max-aspect-ratio: 9/10)` portrait orientation
+- `@media (max-height: 580px)` short screens
+- `@media (prefers-reduced-motion: reduce)` accessibility
+
+### Touch vs Desktop
+- Mobile: touch controls shown, keyboard hints hidden
+- Desktop: keyboard controls shown, touch hints hidden
+- Fullscreen button visible on desktop only (if `document.fullscreenEnabled`)
+
+---
+
+## 8. Accessibility
+- ARIA labels on all interactive elements
+- `aria-pressed` on toggle buttons
+- `aria-modal` and `aria-labelledby` on dialogs
+- Keyboard navigation (Tab trapping in dialogs)
+- Focus visible outlines
+- `prefers-reduced-motion` support
+- `suppressHydrationWarning` for SSR compatibility
+- `data-scene` attribute for screen readers to announce scene changes
+- Lang attribute switching (EN / ES / FR, etc.)
+
+---
+
+## 9. Audio Guidelines
+
+### Web Audio API
+- `AudioContext` with master gain
+- Procedural tones: `createOscillator`, `createGain`, `createBiquadFilter`
+- Sound types: coin, jump, slide, land, hit, death, power, clear, start, wind, strike, spin, beam, fomo, rally, liquidated, rescue, smash
+- Background beat synced to game speed/tempo
+- Mute toggle persisted in localStorage
+- `audio.begin()` on first user interaction (autoplay policy)
+- `audio.silence()` on pause/blur
+
+---
+
+## 10. Installation & Scripts
+
+### package.json scripts
+```json
+{
+  "dev": "next dev",
+  "build": "next build",
+  "start": "next start",
+  "lint": "next lint",
+  "typecheck": "tsc --noEmit"
+}
+```
+
+### Install
+```bash
+yarn install
+# or
+npm install
+```
+
+### Dev
+```bash
+yarn dev
+# http://localhost:3000
+```
+
+### Build
+```bash
+yarn build
+yarn start
+```
+
+---
+
+## 11. Deployment
+- Recommended: Vercel (auto-detects Next.js)
+- Push to GitHub, import in Vercel, deploy
+- Static output: `.next/` directory
+- Ensure `public/` assets (sprites, video, fonts) are committed
+
+---
+
+## 12. Customization Checklist (make it your own)
+- [ ] Replace crypto/FUD theme with your theme (names, text, colors)
+- [ ] Replace sprite sheets with your own art (`public/*.webp`)
+- [ ] Replace intro video (`public/film/intro.*`)
+- [ ] Replace fonts (`public/fonts/*.woff2`)
+- [ ] Adjust stages, zones, bosses, obstacle patterns in `engine.js`
+- [ ] Adjust speeds, difficulty curves, power-up timings
+- [ ] Update translations (EN/ES/FR) in the `T` object
+- [ ] Update brand icon, favicon, OG images
+- [ ] Update README and deployment instructions
+
+---
+
+## 13. How to Use This Prompt
+Feed this file to an AI coding agent with instructions like:
+"Create an endless runner game like FUD RUN using this general_prompt.txt as specification. Use Next.js 16, shadcn/ui, Tailwind CSS, vanilla JS game engine, WebP sprites, WebM/MP4 intro video, and Web Audio API. Make it fully responsive for mobile and desktop."
